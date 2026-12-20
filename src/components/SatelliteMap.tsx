@@ -813,7 +813,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
       {/* 0-48h Weather Heatmap Canvas */}
       <canvas
         ref={heatmapCanvasRef}
-        className="absolute inset-0 pointer-events-none z-[450]"
+        className="absolute inset-0 w-full h-full pointer-events-none z-[450]"
       />
 
       {/* Live 3D Truck Marker Overlay */}
