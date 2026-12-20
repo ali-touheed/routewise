@@ -1,0 +1,10 @@
+backend/.venv
+.venv
+__pycache__
+*.pyc
+node_modules
+dist
+source
+.aistudio
+.gmp_cache
+*.log
