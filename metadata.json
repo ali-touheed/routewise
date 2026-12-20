@@ -1,0 +1,6 @@
+{
+  "name": "Routewise",
+  "description": "Weather-aware truck routing dashboard for professional drivers and dispatchers with satellite maps, risk scoring, 48-hour corridor heatmaps, 3D route replay, and document analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
