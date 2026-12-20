@@ -12,7 +12,7 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "true").lower() == "true"
 ALLOWED_HOSTS = [
     h.strip()
     for h in os.environ.get(
-        "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,.vercel.app"
+        "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,.vercel.app,.up.railway.app"
     ).split(",")
     if h.strip()
 ]
