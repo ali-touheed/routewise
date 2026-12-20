@@ -807,7 +807,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
       : null;
 
   return (
-    <div className="w-full h-full relative bg-[#CFD8E3] overflow-hidden">
+    <div className="w-full h-full relative bg-[#CFD8E3] overflow-hidden isolate">
       <div ref={containerRef} className="w-full h-full z-0" />
 
       {/* 0-48h Weather Heatmap Canvas */}

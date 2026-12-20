@@ -770,7 +770,7 @@ function RoutewiseShell() {
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-[#CFD8E3]">
       {/* FULL-VIEWPORT LEAFLET MAP (Default OSM / Esri Satellite / OpenTopoMap Terrain) */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 z-0 isolate">
         <SatelliteMap
           routes={analysis?.routes ?? []}
           mapTypeId={mapViewMode}
