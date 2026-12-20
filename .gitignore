@@ -14,3 +14,5 @@ __pycache__/
 .aistudio/
 .gmp_cache/
 server.js
+
+.vercel

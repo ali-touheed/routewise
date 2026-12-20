@@ -85,7 +85,6 @@ interface SatelliteMapProps {
   selectedCheckpoint: Checkpoint | null;
   onSelectCheckpoint: (cp: Checkpoint | null) => void;
   onSelectRoute: (routeId: string) => void;
-  showTrafficLayer?: boolean;
   incidents?: RoadIncident[];
   showIncidents?: boolean;
   selectedIncident?: RoadIncident | null;

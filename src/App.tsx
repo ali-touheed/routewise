@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
   Crosshair,
   Flame,
   History,
@@ -146,11 +145,10 @@ function RoutewiseShell() {
   const [tripsDrawerOpen, setTripsDrawerOpen] = useState(false);
   const [recentTrips, setRecentTrips] = useState<LocalTripRecord[]>(loadRecentTrips);
 
-  // Live traffic, map view mode (defaults to OSM roadmap), heatmap & road incidents state
+  // Map view mode (defaults to OSM roadmap), heatmap & road incidents state
   const [mapViewMode, setMapViewMode] = useState<MapViewMode>('roadmap');
   const [showHeatmap, setShowHeatmap] = useState(true);
   const [showColorGuide, setShowColorGuide] = useState(false);
-  const [showTrafficLayer, setShowTrafficLayer] = useState(true);
   const [showIncidents, setShowIncidents] = useState(true);
   const [incidentsData, setIncidentsData] = useState<IncidentsResponse | null>(null);
   const [loadingIncidents, setLoadingIncidents] = useState(false);
@@ -801,7 +799,6 @@ function RoutewiseShell() {
             setCurrentMile(0);
             setFitTrigger((c) => c + 1);
           }}
-          showTrafficLayer={showTrafficLayer}
           incidents={incidentsData?.incidents ?? []}
           showIncidents={showIncidents}
           selectedIncident={selectedIncident}
@@ -978,18 +975,6 @@ function RoutewiseShell() {
                   <Info className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowTrafficLayer((v) => !v)}
-                className={`h-9 px-2.5 rounded-xl border shadow-[0_4px_16px_rgba(15,23,42,0.1)] text-[12px] font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
-                  showTrafficLayer
-                    ? 'bg-[#12304F] text-white border-[#12304F]'
-                    : 'bg-white text-[#0F172A] border-[#E5E9EF] hover:bg-[#F6F8FA]'
-                }`}
-              >
-                <Activity className="w-3.5 h-3.5" />
-                Traffic
-              </button>
               <button
                 type="button"
                 onClick={() => setShowIncidents((v) => !v)}
