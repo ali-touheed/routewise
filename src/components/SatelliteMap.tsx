@@ -31,6 +31,7 @@ import {
 } from '../types';
 import { RiskGlyph } from './RiskGlyph';
 import { DafTruck3DMarker } from './DafTruck3DMarker';
+import { buildRouteMetrics } from '../lib/routeMath';
 
 function lightenHex(hex: string, amount = 0.56): string {
   const clean = hex.replace('#', '');
@@ -571,6 +572,10 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
 
       const cps = selected.checkpoints;
       if (cps.length >= 2) {
+        const metrics = buildRouteMetrics(selected);
+        const geom = selected.geometry;
+        let cursor = 0;
+
         for (let i = 0; i < cps.length - 1; i++) {
           const a = cps[i];
           const b = cps[i + 1];
@@ -578,17 +583,22 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
             a.level === 'no_travel' || b.level === 'no_travel'
               ? RISK_COLORS.no_travel
               : RISK_COLORS[a.level];
-          L.polyline(
-            [
-              [a.lat, a.lng],
-              [b.lat, b.lng],
-            ],
-            {
-              color: segColor,
-              opacity: 0.96,
-              weight: 6,
+
+          const targetEndRaw = b.mile / metrics.scaleToRouteMiles;
+          const segPts: [number, number][] = [[a.lat, a.lng]];
+          while (cursor < geom.length && metrics.cumMiles[cursor] <= targetEndRaw) {
+            if (metrics.cumMiles[cursor] >= a.mile / metrics.scaleToRouteMiles) {
+              segPts.push([geom[cursor].lat, geom[cursor].lng]);
             }
-          ).addTo(group);
+            cursor++;
+          }
+          segPts.push([b.lat, b.lng]);
+
+          L.polyline(segPts, {
+            color: segColor,
+            opacity: 0.96,
+            weight: 6,
+          }).addTo(group);
         }
       } else {
         L.polyline(fullLatLngs, {
