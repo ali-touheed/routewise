@@ -832,7 +832,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
           style={{
             left: truckScreenPt.x,
             top: truckScreenPt.y,
-            transform: 'translate(-50%, -10%)',
+            transform: 'translate(-50%, -50%)',
           }}
         >
           <DafTruck3DMarker

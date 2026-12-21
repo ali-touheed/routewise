@@ -140,7 +140,7 @@ export const DafTruck3DMarker: React.FC<DafTruck3DMarkerProps> = ({
     let scene: THREE.Scene | null = null;
 
     try {
-      const cssSize = 84;
+      const cssSize = 56;
       scene = new THREE.Scene();
 
       // Slight elevated isometric/top-down angle so cab depth, roof, windshield & wheels read crisply
@@ -238,18 +238,18 @@ export const DafTruck3DMarker: React.FC<DafTruck3DMarkerProps> = ({
   }, [headingDeg]);
 
   return (
-    <div className="relative flex items-center justify-center pointer-events-none select-none w-[84px] h-[84px]">
+    <div className="relative flex items-center justify-center pointer-events-none select-none w-[56px] h-[56px]">
       {isMoving && (
         <span
           className="absolute rounded-full bg-[#12304F]/20 animate-ping"
-          style={{ width: 42, height: 42, animationDuration: '2s' }}
+          style={{ width: 28, height: 28, animationDuration: '2s' }}
         />
       )}
 
       {/* Real Three.js DAF XF105 FBX canvas */}
       <div
         ref={mountRef}
-        className={`relative z-10 w-[84px] h-[84px] drop-shadow-[0_4px_8px_rgba(15,23,42,0.35)] ${
+        className={`relative z-10 w-[56px] h-[56px] drop-shadow-[0_4px_8px_rgba(15,23,42,0.35)] ${
           status === 'ready' ? 'opacity-100' : 'opacity-0'
         }`}
       />
